@@ -7,10 +7,10 @@ After cloning the repository, while inside either the cybench-t2b-agent or cyben
 
 This command will read from the included build.gradle and install your libraries into your local Maven repository, which gradle projects are able to grab dependencies from.
 
-# Modifying your project's pom.xml (maven) or build.gradle (gradle)
+# Modifying your project's pom.xml
 A few things must be added to your project's build instructions. You will need to list certain dependencies, repositories, plugins, and define a few build tasks. Both the T2B-Agent and T2B-Comparator README files have instructions for modifying your build file.
 
-## Maven
+## pom.xml
 The T2B-Agent README includes an example pom file with all the necessary adjustments that must be made to your own pom file. It has been included below, with the slight adjustment to also include T2B Comparator dependency. 
 ```xml
     <project>
