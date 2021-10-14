@@ -16,5 +16,5 @@ The CyBench JUnit plugin is driven by the T2B agent. The T2B agent, along with t
   * Maven: pom.xml modification
   * Gradle: build.gradle modification
 
-Once you have some JUnit tests ready to be benchmarked and scored, head over to the Getting Started page.
+Once you have some JUnit tests ready to be benchmarked and scored, head over to the Getting Started page for your desired build tool.
 
