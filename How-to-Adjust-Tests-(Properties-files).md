@@ -4,6 +4,7 @@ Within this project, there are two properties files to be aware of. While CyBenc
 ## The T2B-Comparator Properties File
 * Name: `comparator.properties`
 * Default Location: `~/config/comparator.properties`
+* Used by: T2B-Comparator agent
 * Configurable values:
   * `reports` = location of CyBench reports generated
   * `method` = the method used for comparing, see below section "Comparator Methods" for options/details
@@ -36,4 +37,12 @@ method=DELTA
 ```
 **NOTE:** T2B-Comparator supports extensive logging, which are recorded into ~/logs/t2b-comparator.log
 
-
+## The CyBench Launcher Properties
+* Name: `cybench-launcher.properties`
+* Default Location: `~/config/cybench-launcher.properties`
+* Used by: CyBench Runner
+* Configurable values:
+  * `javaOptions=` Set custom options for your JVM, such as heap size, thread stack size, etc.
+  * `javaToUsePath=` Allows the ability to use a specific installation of java besides the system default. **NOTE:** Must fully point to a `java.exe`. Setting it to the /bin/ folder of your java installation will **NOT** work.
+  * `benchmarks=` Provide a pre-existing .jar file with JMH benchmarks, not entirely relevant in the scope of this subproject
+  * `benchAccessToken=` Once authenticated with GitHub, you'll have the ability to create a private workspace when will have it's own unique Bench and Query token. Provide your **bench** token here to have reports automatically uploaded to your workspace.
