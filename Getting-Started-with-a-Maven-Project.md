@@ -263,7 +263,7 @@ To be able to run the T2B Comparator as well, add the execution to the previousl
 # Running your Maven Project
 * To run your project with T2B capabilities enabled, see example below:
    * `mvn clean validate -f pom.xml -P test-2-bench `
-   * Note the 'test-2-bench', this is the profile ID. In the above example, to run T2B-Comparator, you'd use id `test-2-bench-compare' 
+   * Note the 'test-2-bench', this is the profile ID. In the above example, to run T2B-Comparator, you'd use id `compare-benchmarks' 
 * The T2B-Agent README includes some information on the Maven lifecycle and goals. It has been copied below. Additional information on the Maven lifecycle can be found [here](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html)
   * `clean` - this goal is optional, but in most cases we want to have clean build
   * `validate` - this goal is used to cover full build process lifecycle, since our default benchmark build and run
