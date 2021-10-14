@@ -239,3 +239,17 @@ tasks {
    }
 }
 ```
+
+# Running your gradle project
+We suggest using the bundled gradle wrapper for best possible compatibility. To build benchmarks from your project's JUnit tests, run this command:
+```cmd
+gradlew.bat :buildBenchmarksFromUnitTests
+```
+To run the generated benchmarks, run this command: (**NOTE:** the task `buildBenchmarksFromUnitTests` will automatically be ran)
+```cmd
+gradlew.bat :runBenchmarksFromUnitTestsCybench
+```
+To compare scores from your previous benchmarks, run this command:
+```cmd
+gradlew.bat :compareBenchmarks
+```
