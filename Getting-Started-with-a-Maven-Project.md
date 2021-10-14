@@ -79,7 +79,7 @@ The T2B-Agent README includes an example pom file with all the necessary adjustm
                     <t2b.bench.runner.skip>false</t2b.bench.runner.skip>
                     <!-- ### Config for CyBench Launcher runner ### -->
                     <t2b.bench.runner.class>com.gocypher.cybench.launcher.BenchmarkRunner</t2b.bench.runner.class>
-                    <t2b.bench.runner.class.args>cfg=t2b/cybench-launcher.properties</t2b.bench.runner.class.args>
+                    <t2b.bench.runner.class.args>cfg=config/cybench-launcher.properties</t2b.bench.runner.class.args>
                     <!-- ### Config for JMH runner ### -->
                     <!--<t2b.bench.runner.class>org.openjdk.jmh.Main</t2b.bench.runner.class>-->
                     <!--<t2b.bench.runner.class.args>-f 1 -w 5s -wi 0 -i 1 -r 5s -t 1 -bm Throughput</t2b.bench.runner.class.args>-->
@@ -283,6 +283,6 @@ To be able to run the T2B Comparator as well, add this profile to your pom file
     the product of this phase.
   * `-f pom.xml` - you can replace it with any path and file name to match your environment
 # Notes
-* CyBench runner can take in properties from an external file `cybench-launcher.properties`. Note the line `<t2b.bench.runner.class.args>cfg=t2b/cybench-launcher.properties</t2b.bench.runner.class.args>`, this means properties file will be read from ~/t2b/cybench-launcher. Feel free to adjust this as needed.
+* CyBench runner can take in properties from an external file `cybench-launcher.properties`. Note the line `<t2b.bench.runner.class.args>cfg=config/cybench-launcher.properties</t2b.bench.runner.class.args>`, this means properties file will be read from ~/config/cybench-launcher.properties. Feel free to adjust this as needed.
 * In most cases, the given build/user paths will work, but for special projects/cases, these paths can be manually defined within the `<properties>` section of your pom file
 
