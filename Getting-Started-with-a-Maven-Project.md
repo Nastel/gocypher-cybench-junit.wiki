@@ -10,7 +10,7 @@ This command will read from the included build.gradle and install your libraries
 # Modifying your project's pom.xml
 A few things must be added to your project's build instructions. You will need to list certain dependencies, repositories, plugins, and define a few build tasks. Both the T2B-Agent and T2B-Comparator README files have instructions for modifying your build file.
 
-## pom.xml
+## Example pom file modifications
 The T2B-Agent README includes an example pom file with all the necessary adjustments that must be made to your own pom file. It has been included below, with the slight adjustment to also include T2B Comparator dependency. 
 ```xml
     <project>
