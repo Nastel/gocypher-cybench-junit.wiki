@@ -33,6 +33,7 @@ reports=reports/
 workspace=kafka_benchmarks_dan
 token={My Personal Access Token}
 method=DELTA
-
+```
+**NOTE:** T2B-Comparator supports extensive logging, which are recorded into ~/logs/t2b-comparator.log
 
 
