@@ -1,5 +1,5 @@
 # Manually building the agents
-The T2B Agent and Comparator should be available on the [Sonatype Snapshot Repository,](https://s01.oss.sonatype.org/content/repositories/snapshots) but in the event you wish to build them yourself, use the included gradle wrapper. You will also need to build the CyBench Runner library, which is a subproject of the [CyBench Launcher](https://github.com/K2NIO/gocypher-cybench-java)
+The T2B Agent and Comparator should be available on the [Sonatype Snapshot Repository,](https://s01.oss.sonatype.org/content/repositories/snapshots) but in the event you wish to build them yourself, use the included gradle wrapper. You will also need to build the CyBench Runner library, which is a subproject of the [CyBench Launcher](https://github.com/K2NIO/gocypher-cybench-java) (**NOTE:** CyBench Launcher is a Maven project, and must be built with Maven `mvn clean install`)
 
 After cloning the repository, while inside either the cybench-t2b-agent or cybench-t2b-comparator directory (depending on which component you're building), run the following command:
 
@@ -93,7 +93,7 @@ Three tasks are defined, `buildBenchmarksFromUnitTests` will transform your JUni
           //    ### Config for CyBench Launcher runner ###
           main = 'com.gocypher.cybench.launcher.BenchmarkRunner'
           args = [
-                  'cfg=t2b/cybench-launcher.properties'
+                  'cfg=config/cybench-launcher.properties'
           ]
 
           //    ### Config for JMH runner ###
@@ -217,7 +217,7 @@ tasks {
 
     //    ### Config for CyBench Launcher runner ###
     mainClass.set("com.gocypher.cybench.launcher.BenchmarkRunner")
-    args ("cfg=t2b/cybench-launcher.properties")
+    args ("cfg=config/cybench-launcher.properties")
 
     //    ### Config for JMH runner ###
     //    mainClass.set("org.openjdk.jmh.Main")
