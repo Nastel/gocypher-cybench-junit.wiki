@@ -271,9 +271,7 @@ To be able to run the T2B Comparator as well, add this profile to your pom file
                 </build>
             </profile>
 ```
-# Notes
-* CyBench runner can take in properties from an external file `cybench-launcher.properties`. Note the line `<t2b.bench.runner.class.args>cfg=t2b/cybench-launcher.properties</t2b.bench.runner.class.args>`, this means properties file will be read from ~/t2b/cybench-launcher. Feel free to adjust this as needed.
-* In most cases, the given build/user paths will work, but for special projects/cases, these paths can be manually defined within the `<properties>` section of your pom file
+# Running your Maven Project
 * To run your project with T2B capabilities enabled, see example below:
    * `mvn clean validate -f pom.xml -P test-2-bench `
    * Note the 'test-2-bench', this is the profile ID. In the above example, to run T2B-Comparator, you'd use id `test-2-bench-compare' 
@@ -284,3 +282,7 @@ To be able to run the T2B Comparator as well, add this profile to your pom file
     project build lifecycle, but **note** those phases must go after `test-compile` phase, since we are dealing with
     the product of this phase.
   * `-f pom.xml` - you can replace it with any path and file name to match your environment
+# Notes
+* CyBench runner can take in properties from an external file `cybench-launcher.properties`. Note the line `<t2b.bench.runner.class.args>cfg=t2b/cybench-launcher.properties</t2b.bench.runner.class.args>`, this means properties file will be read from ~/t2b/cybench-launcher. Feel free to adjust this as needed.
+* In most cases, the given build/user paths will work, but for special projects/cases, these paths can be manually defined within the `<properties>` section of your pom file
+
