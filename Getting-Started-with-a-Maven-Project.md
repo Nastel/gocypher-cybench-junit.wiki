@@ -185,70 +185,61 @@ The T2B-Agent README includes an example pom file with all the necessary adjustm
     </project>
 ```
 
-To be able to run the T2B Comparator as well, add this profile to your pom file
+To be able to run the T2B Comparator as well, add the execution to the previously created profile
 
 ```xml
-            <profile>
-                <id>test-2-bench-compare</id>
-                <!-- @@@ Maven central snapshots repository to get dependency artifacts snapshot releases @@@ -->
-                <repositories>
-                    <repository>
-                        <id>oss.sonatype.org</id>
-                        <url>https://s01.oss.sonatype.org/content/repositories/snapshots</url>
-                        <releases>
-                            <enabled>false</enabled>
-                        </releases>
-                        <snapshots>
-                            <enabled>true</enabled>
-                        </snapshots>
-                    </repository>
-                </repositories>
-                <dependencies>
-                    <!-- @@@ T2B Comparator app dependency @@@ -->
-                    <dependency>
-                        <groupId>com.gocypher.cybench</groupId>
-                        <artifactId>cybench-t2b-comparator</artifactId>
-                        <version>1.0.0-SNAPSHOT</version>
-                        <scope>test</scope>
-                    </dependency>
-                </dependencies>
-                <properties>
-                    <!-- ### Java executable to use ### -->
-                    <t2b.java.home>${java.home}</t2b.java.home>
-                    <t2b.java.exec>"${t2b.java.home}/bin/java"</t2b.java.exec>
-                    <t2b.comparator.class>com.gocypher.cybench.CompareBenchmarks</t2b.comparator.class>
-                    <t2b.comparator.class.args>cfg=config/comparator.properties</t2b.comparator.class.args>
-                </properties>
-                <build>
                     <plugins>
-                        <!-- @@@ Make classpath entries as properties to ease access @@@ -->
-                        <plugin>
-                            <groupId>org.apache.maven.plugins</groupId>
-                            <artifactId>maven-dependency-plugin</artifactId>
-                            <version>3.1.2</version>
-                            <executions>
-                                <execution>
-                                    <id>get-classpath-filenames</id>
-                                    <goals>
-                                        <goal>properties</goal>
-                                    </goals>
-                                </execution>
-                                <execution>
-                                    <phase>generate-sources</phase>
-                                    <goals>
-                                        <goal>build-classpath</goal>
-                                    </goals>
-                                    <configuration>
-                                        <outputProperty>t2b.compile.classpath</outputProperty>
-                                        <pathSeparator>${path.separator}</pathSeparator>
-                                    </configuration>
-                                </execution>
-                            </executions>
-                        </plugin>
                         <plugin>
                             <groupId>org.codehaus.mojo</groupId>
                             <artifactId>exec-maven-plugin</artifactId>
                             <version>3.0.0</version>
+                            <executions>
+                                <!-- @@@ Build benchmarks for project/module defined unit tests @@@ -->
+                                <execution>
+                                    <id>build-benchmarks</id>
+                                    <goals>
+                                        <goal>exec</goal>
+                                    </goals>
+                                    <!-- ### Maven phase when to build benchmarks for project/module defined unit tests ### -->
+                                    <phase>pre-integration-test</phase>
+                                    <configuration>
+                                        <executable>${t2b.java.exec}</executable>
+                                        <classpathScope>test</classpathScope>
+                                        <commandlineArgs>
+                                            ${t2b.module.prop}
+                                            -javaagent:${com.gocypher.cybench:cybench-t2b-agent:jar}
+                                            -cp ${t2b.compile.classpath}
+                                            ${t2b.sys.props}
+                                            com.gocypher.cybench.Test2Benchmark
+                                        </commandlineArgs>
+                                    </configuration>
+                                </execution>
+                                <!-- @@@ Run built benchmarks @@@ -->
+                                <execution>
+                                    <id>run-benchmarks</id>
+                                    <goals>
+                                        <goal>exec</goal>
+                                    </goals>
+                                    <!-- ### Maven phase when to run built benchmarks ### -->
+                                    <phase>integration-test</phase>
+                                    <configuration>
+                                        <skip>${t2b.bench.runner.skip}</skip>
+                                        <executable>${t2b.java.exec}</executable>
+                                        <classpathScope>test</classpathScope>
+                                        <commandlineArgs>
+                                            ${t2b.module.prop}
+                                            -cp ${t2b.compile.classpath}${path.separator}${T2B_CLASS_PATH}
+                                            ${t2b.bench.runner.class}
+                                            ${t2b.bench.runner.class.args}
+                                        </commandlineArgs>
+                                    </configuration>
+                                </execution>
+
+
+
+
+                                <!-- NEW COMPARE BENCHMARKS EXECUTION -->
+
                                 <!-- @@@ Compare benchmarks @@@ -->
                                 <execution>
                                     <id>compare-benchmarks</id>
@@ -265,11 +256,12 @@ To be able to run the T2B Comparator as well, add this profile to your pom file
                                         </commandlineArgs>
                                     </configuration>
                                 </execution>
+
+
+
                             </executions>
                         </plugin>
                     </plugins>
-                </build>
-            </profile>
 ```
 # Running your Maven Project
 * To run your project with T2B capabilities enabled, see example below:
