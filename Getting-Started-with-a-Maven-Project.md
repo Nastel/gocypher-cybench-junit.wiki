@@ -236,8 +236,6 @@ To be able to run the T2B Comparator as well, add the execution to the previousl
                                 </execution>
 
 
-
-
                                 <!-- NEW COMPARE BENCHMARKS EXECUTION -->
 
                                 <!-- @@@ Compare benchmarks @@@ -->
@@ -256,7 +254,6 @@ To be able to run the T2B Comparator as well, add the execution to the previousl
                                         </commandlineArgs>
                                     </configuration>
                                 </execution>
-
 
 
                             </executions>
