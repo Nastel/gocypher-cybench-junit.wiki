@@ -270,3 +270,6 @@ To be able to run the T2B Comparator as well, add this profile to your pom file
                     </plugins>
                 </build>
             </profile>
+```
+# Notes
+* CyBench runner can take in properties from an external file `cybench-launcher.properties`. Note the line `<t2b.bench.runner.class.args>cfg=t2b/cybench-launcher.properties</t2b.bench.runner.class.args>`, this means properties file will be read from ~/t2b/cybench-launcher. Feel free to adjust this as needed.
