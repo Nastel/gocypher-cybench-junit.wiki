@@ -17,7 +17,6 @@ Within this project, there are three properties files to be aware of. While CyBe
     * Example: setting `compare.percentage=5` will mean the new score shall be within 5% in order to pass the test
   * `compare.version:` Manually set which version of your tests you'd like to compare (for use with `compare.scope: between`)
 * Comparator Methods
-  * **NOTE:** All comparisons are done within the same release version
   * `Delta` = Tests if the newest benchmark performed quicker than the previous benchmark
   * `Mean` = Tests if the newest benchmark scored better than the average of all previous benchmarks
   * `SD` = Tests if the newest benchmark exceeds the accepted standard deviation of previous tests (doesn't stray too far from the mean)
