@@ -113,7 +113,7 @@ Three tasks are defined, `buildBenchmarksFromUnitTests` will transform your JUni
           )
           main = 'com.gocypher.cybench.CompareBenchmarks'
           args = [
-            'cfg=config/comparator.properties'
+            'cfg=config/comparator.yaml'
           ]
       }
 ```
@@ -235,7 +235,7 @@ tasks {
     )
           
     mainClass.set("com.gocypher.cybench.CompareBenchmarks")
-    args ("cfg=config/comparator.properties")
+    args ("cfg=config/comparator.yaml")
    }
 }
 ```
