@@ -18,5 +18,5 @@ The CyBench JUnit plugin is driven by the T2B agent. The T2B agent, along with t
 
 Once you have some JUnit tests ready to be benchmarked and scored, head over to the Getting Started page for your desired build tool.
 
-## Test-2-Benchmark Diagram
+## Test-2-Benchmark Workflow Diagram
 ![Workflow diagram of the T2B project](https://i.ibb.co/jLw5xD8/t2b-Diagram-rev.png)
