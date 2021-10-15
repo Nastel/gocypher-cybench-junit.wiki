@@ -46,8 +46,8 @@ Within this project, there are three properties files to be aware of. While CyBe
 
 reports: "reports/"
 workspace: "Middleware Benchmarks"
-token: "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"
-compare.method: "MeAn"
+token: "ghp_NNxLJTZayvWpQpJIxOom2ERn9wptcJ53HHH4"
+compare.method: "MEAN"
 compare.percentage: 6
 compare.scope: "WITHIN"
 
