@@ -43,6 +43,84 @@ method=DELTA
 * Used by: CyBench Runner
 * Configurable values:
   * `javaOptions=` Set custom options for your JVM, such as heap size, thread stack size, etc.
-  * `javaToUsePath=` Allows the ability to use a specific installation of java besides the system default. **NOTE:** Must fully point to a `java.exe`. Setting it to the /bin/ folder of your java installation will **NOT** work.
+  * `javaToUsePath=` Allows the ability to use a specific installation of java besides the system default. 
+    * **NOTE:** Must fully point to a `java.exe`. Setting it to the /bin/ folder of your java installation will **NOT** work.
   * `benchmarks=` Provide a pre-existing .jar file with JMH benchmarks, not entirely relevant in the scope of this subproject
   * `benchAccessToken=` Once authenticated with GitHub, you'll have the ability to create a private workspace when will have it's own unique Bench and Query token. Provide your **bench** token here to have reports automatically uploaded to your workspace.
+  * `emailAddress=` Use your GitHub e-mail here to earn Wubits and medals for your benchmark uploads. Wubits home can be found [here.](https://app.cybench.io/wubits/)
+  * `sendReport=` Set to `true` or `false` depending on if you wish to upload your benchmark report to the CyBench website.
+    * **NOTE:** Benchmark reports are always stored locally, and can always be uploaded to the CyBench website manually at a later time.
+  * `reportUploadStatus=` Set to `public` or `private` depending on the type of workspace you'd like your report to be uploaded to.
+  * `reportName=` Set a custom name for your Benchmark report.
+  * `benchmarkClasses=` Specify certain benchmarks to be ran, must use fully qualified benchmark class name.
+The next set of configurations deal with JMH benchmark execution, which CyBench uses
+  * `numberOfBenchmarkForks=` Setting this will change the amount of seperate, full executions of a benchmark, which still returns one unique score
+  * `measurementIterations=` The amount of iterations that the specific benchmark should be executed, returns one primary score
+  * `measurementSeconds=` Allotted time for each measurement iteration
+  * `warmUpIterations=` Amount of warm up iterations. Warm ups are the same as standard benchmark iterations, but their score isn't recorded. Warm ups are recommended as they'll "warm up" the JVM and provide more accurate scores, especially if you aren't testing many iterations (`measurementIterations`)
+  * `warmUpSeconds=` Alotted time for each warm up iteration
+  * `runThreadCount=` Amount of threads given for benchmark test execution
+  * `benchmarkModes=` Set mode for the benchmarks, e.g. `Throughput`, `SingleShotTime`
+     * **NOTE:** You have the ability to set multiple modes: `benchmarkModes=Throughput,SingleShotTime`
+  * `jmhArguments=` Set custom JMH Runner command line arguments. More information on these available [here.](https://github.com/guozheng/jmh-tutorial/blob/master/README.md#jmh-command-line-options)
+  * `user.propertyname=` You also have the ability to add custom properties to your report, `user.` must be used as a prefix.
+     * Example: `user.currentDate = 15-10-21`
+  * `benchmarkMetadata=` Allows the ability to set specific metadata which is reflected on the CyBench website.
+     * Example: `benchmarkMetadata=com.gocypher.cybench.launcher.CollectionsBenchmarks=category:Collections;`
+  * Template for this properties file can be found [here.](https://github.com/K2NIO/gocypher-cybench-java/blob/master/gocypher-cybench-client/gocypher-cybench-runner/src/main/resources/cybench-launcher.properties) It has also been copied below.
+```properties
+### All the property fields that starts with name javaOptions will be used while benchmarking as JVM properties ###
+### e.g. -Xmx4096m -Xms4096m -server -XX:NewSize=512M
+javaOptions=
+
+### Provide full path to java.exe to be used e.g. D:/jdk180_162/bin/java.exe ###
+javaToUsePath=
+
+### Provide jar's with JMH benchmarks which shall be executed with CyBench
+benchmarks=
+
+###  For registered users only:
+# provide the bench token from your user window for the results to be visible separately in your private repository
+benchAccessToken=
+# provide the email address if you want the reports to be identified as sent by you and get achievement points
+emailAddress=
+
+### Benchmarks activity configuration properties ###
+###  Choose if the report generated will be automatically uploaded
+sendReport=true
+###  Define public or private property for the uploaded report visibility
+reportUploadStatus=public
+###  Choose the uploaded report name ( Can be left empty if not required ).
+reportName=
+###  Uncomment to execute only the selected benchmarks.
+###  Specify benchmarks by including fully qualified benchmark class names which are comma separated.
+###  Change this only if you know what you are doing !!!
+#benchmarkClasses=<fully qualified benchmark implementation class names, comma separated if multiple ones i.e. NumberBenchmarks>
+
+
+### Benchmarking execution configuration properties ###
+###  Change this only if you know what you are doing !!!
+###  Number of separate full executions of a benchmark (warm up+measurement), this is returned still as one primary score item
+numberOfBenchmarkForks=1
+###  Number of measurements per benchmark operation, this is returned still as one primary score item
+measurementIterations=5
+###  Number of seconds dedicated for each measurement iteration
+measurementSeconds=5
+###  Number of iterations executed for warm up
+warmUpIterations=1
+###  Number of seconds dedicated for each warm up iteration
+warmUpSeconds=5
+###  Number of threads for benchmark test execution
+runThreadCount=1
+###  Benchmark modes to run
+#benchmarkModes=Throughput,SingleShotTime
+### JMH Runner command line arguments. See https://github.com/guozheng/jmh-tutorial/blob/master/README.md#jmh-command-line-options
+jmhArguments=
+
+### You can add your own properties by describing the property to start with user.<prop-name>, these will not be added to system properties, just to the report###
+#user.propname1=
+#user.propname2=
+
+### Metadata for the categories of benchmark tests
+#benchmarkMetadata=com.gocypher.cybench.launcher.CollectionsBenchmarks=category:Collections;
+```
