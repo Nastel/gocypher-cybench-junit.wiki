@@ -2,26 +2,28 @@
 Within this project, there are three properties files to be aware of. While CyBench Runner and T2B-Comparator are capable of running without their corresponding properties files, they will default to hardcoded values that you may wish (and are **encouraged!**) to change. CyBench Launcher expects a `cybench-launcher.properties`. The T2B-Agent (specifically its Transformer) expect a `metadata.properties`, while the T2B-Comparator expects a `comparator.properties`. If you modified your `build.gradle` or `pom.xml` file according to this wiki, you most likely have set your CyBench components to look for these properties files inside ~/config/ (config is a folder at the root of your project). This directory can be altered within your build file, specifically `cfg=` argument found in both Gradle and Maven.
 
 ## The T2B-Comparator Properties File
-* Name: `comparator.properties`
-* Default Location: `~/config/comparator.properties`
+* Name: `comparator.yaml`
+* Format: `.yaml`
+* Default Location: `~/config/comparator.yaml`
 * Used by: T2B-Comparator agent
 * Configurable values:
-  * `reports=` Location of CyBench reports to be compared
-  * `workspace=` Optional value which is the name of your CyBench workspace
-  * `token=` Optional value, your GitHub personal access token, used for authentication
-  * `compare.method=` The method used for comparing, see below section "Comparator Methods" for options/details
-  * `compare.scope=` Change comparing scope to be either within project versions, or between project version
+  * `reports:` Location of CyBench reports to be compared
+  * `workspace:` Optional value which is the name of your CyBench workspace
+  * `token:` Optional value, your GitHub personal access token, used for authentication
+  * `compare.method:` The method used for comparing, see below section "Comparator Methods" for options/details
+  * `compare.scope:` Change comparing scope to be either within project versions, or between project version
     * Valid options are `within` or `between`
-  * `compare.percentage=` Threshold the comparator will allow before failing the test
+  * `compare.percentage:` Threshold the comparator will allow before failing the test
     * Example: setting `compare.percentage=5` will mean the new score shall be within 5% in order to pass the test
+  * `compare.version:` Manually set which version of your tests you'd like to compare (for use with `compare.scope: between`)
 * Comparator Methods
   * **NOTE:** All comparisons are done within the same release version
   * `Delta` = Tests if the newest benchmark performed quicker than the previous benchmark
   * `Mean` = Tests if the newest benchmark scored better than the average of all previous benchmarks
   * `SD` = Tests if the newest benchmark exceeds the accepted standard deviation of previous tests (doesn't stray too far from the mean)
   * `Moving_Average` = Tests if the newest benchmark has lowered the moving average of the previous 5 benchmarks
-* Example `comparator.properties` (can also be found [here](https://github.com/K2NIO/gocypher-cybench-junit/blob/fetchBenchmarkTag/cybench-t2b-comparator/config/comparator.properties))
-```properties
+* Example `comparator.yaml` (can also be found [here](https://github.com/K2NIO/gocypher-cybench-junit/blob/fetchBenchmarkTag/cybench-t2b-comparator/config/comparator.yaml))
+```yaml
 ### Property File for T2B Comparator Tool ###
 
 #token = GitHub personal access token 
@@ -37,15 +39,21 @@ Within this project, there are three properties files to be aware of. While CyBe
 #compare.scope = comparison scope (within or between project versions)
 ### Options for version comparisons {within, between} ###
 
+### {between} will compare the newest version to the previous version ###
+### add {compare.version} to specify which version to compare to, otherwise comparison scope will default to {within} ###
+
 #compare.percentage = percentage score should be within in order to pass 
 ### ex. 5% means the new score should be within 5% of the previous threshold
 
-reports=reports/
-workspace=My Workspace
-token={My Personal Access Token}
-compare.method=DELTA
-compare.scope=WITHIN
-compare.percentage=5
+reports: "reports/"
+workspace: "Middleware Benchmarks"
+token: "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"
+compare.method: "MeAn"
+compare.percentage: 6
+compare.scope: "WITHIN"
+
+#compare.scope: "BETWEEN"
+#compare.version: "1.0.0"
 ```
 **NOTE:** T2B-Comparator supports extensive logging, which are recorded into ~/logs/t2b-comparator.log
 
