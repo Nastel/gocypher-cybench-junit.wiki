@@ -6,10 +6,14 @@ Within this project, there are three properties files to be aware of. While CyBe
 * Default Location: `~/config/comparator.properties`
 * Used by: T2B-Comparator agent
 * Configurable values:
-  * `reports` = location of CyBench reports generated
-  * `method` = the method used for comparing, see below section "Comparator Methods" for options/details
-  * `workspace` = Optional value which is the name of your CyBench workspace
-  * `token` = Optional value, your GitHub personal access token, used for authentication
+  * `reports=` Location of CyBench reports to be compared
+  * `workspace=` Optional value which is the name of your CyBench workspace
+  * `token=` Optional value, your GitHub personal access token, used for authentication
+  * `compare.method=` The method used for comparing, see below section "Comparator Methods" for options/details
+  * `compare.scope=` Change comparing scope to be either within project versions, or between project version
+    * Valid options are `within` or `between`
+  * `compare.percentage=` Threshold the comparator will allow before failing the test
+    * Example: setting `compare.percentage=5` will mean the new score shall be within 5% in order to pass the test
 * Comparator Methods
   * **NOTE:** All comparisons are done within the same release version
   * `Delta` = Tests if the newest benchmark performed quicker than the previous benchmark
@@ -27,13 +31,21 @@ Within this project, there are three properties files to be aware of. While CyBe
 
 #workspace = name of CyBench workspace
 
-#method = comparison method
-### Options for method {DELTA, MEAN, SD, MOVING_AVERAGE} ###
+#compare.method = comparison method
+### Options for method comparisons {delta, mean, SD, moving_average} ###
+
+#compare.scope = comparison scope (within or between project versions)
+### Options for version comparisons {within, between} ###
+
+#compare.percentage = percentage score should be within in order to pass 
+### ex. 5% means the new score should be within 5% of the previous threshold
 
 reports=reports/
-workspace=kafka_benchmarks_dan
+workspace=My Workspace
 token={My Personal Access Token}
-method=DELTA
+compare.method=DELTA
+compare.scope=WITHIN
+compare.percentage=5
 ```
 **NOTE:** T2B-Comparator supports extensive logging, which are recorded into ~/logs/t2b-comparator.log
 
