@@ -12,10 +12,10 @@ Within this project, there are two properties files to be aware of. While CyBenc
   * `token` = Optional value, your GitHub personal access token, used for authentication
 * Comparator Methods
   * **NOTE:** All comparisons are done within the same release version
-  * Delta = Tests if the newest benchmark performed quicker than the previous benchmark
-  * Mean = Tests if the newest benchmark scored better than the average of all previous benchmarks
-  * SD = Tests if the newest benchmark exceeds the accepted standard deviation of previous tests (doesn't stray too far from the mean)
-  * Moving_Average = Tests if the newest benchmark has lowered the moving average of the previous 5 benchmarks
+  * `Delta` = Tests if the newest benchmark performed quicker than the previous benchmark
+  * `Mean` = Tests if the newest benchmark scored better than the average of all previous benchmarks
+  * `SD` = Tests if the newest benchmark exceeds the accepted standard deviation of previous tests (doesn't stray too far from the mean)
+  * `Moving_Average` = Tests if the newest benchmark has lowered the moving average of the previous 5 benchmarks
 * Example `comparator.properties` (can also be found [here](https://github.com/K2NIO/gocypher-cybench-junit/blob/fetchBenchmarkTag/cybench-t2b-comparator/config/comparator.properties))
 ```properties
 ### Property File for T2B Comparator Tool ###
