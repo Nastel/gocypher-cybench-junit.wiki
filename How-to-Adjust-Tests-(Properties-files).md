@@ -1,5 +1,5 @@
 # Introduction to Properties Files
-Within this project, there are two properties files to be aware of. While CyBench Runner and T2B-Comparator are capable of running without their corresponding properties files, they will default to hardcoded values that you may wish (and are **encouraged!**) to change. CyBench Launcher expects a `cybench-launcher.properties` while the T2B-Comparator expects a `comparator.properties`. If you modified your `build.gradle` or `pom.xml` file according to this wiki, you most likely have set your CyBench components to look for these properties files inside ~/config/ (config is a folder at the root of your project). This directory can be altered within your build file, specifically `cfg=` argument found in both Gradle and Maven.
+Within this project, there are three properties files to be aware of. While CyBench Runner and T2B-Comparator are capable of running without their corresponding properties files, they will default to hardcoded values that you may wish (and are **encouraged!**) to change. CyBench Launcher expects a `cybench-launcher.properties` as well as a `metadata.properties`, while the T2B-Comparator expects a `comparator.properties`. If you modified your `build.gradle` or `pom.xml` file according to this wiki, you most likely have set your CyBench components to look for these properties files inside ~/config/ (config is a folder at the root of your project). This directory can be altered within your build file, specifically `cfg=` argument found in both Gradle and Maven.
 
 ## The T2B-Comparator Properties File
 * Name: `comparator.properties`
@@ -37,7 +37,7 @@ method=DELTA
 ```
 **NOTE:** T2B-Comparator supports extensive logging, which are recorded into ~/logs/t2b-comparator.log
 
-## The CyBench Launcher Properties
+## The CyBench Launcher Properties File
 * Name: `cybench-launcher.properties`
 * Default Location: `~/config/cybench-launcher.properties`
 * Used by: CyBench Runner
@@ -123,4 +123,83 @@ jmhArguments=
 
 ### Metadata for the categories of benchmark tests
 #benchmarkMetadata=com.gocypher.cybench.launcher.CollectionsBenchmarks=category:Collections;
+```
+## The Metadata Properties File
+ * Name: `metadata.properties`
+ * Default Location: `~/config/metadata.properties`
+ * Used by: T2B-Transform / BenchmarkMetadata
+ * This properties file is used to add vital benchmark metadata to your report, such as context, API, Library, version, etc. This metadata is directly reflected on the [CyBench Website](app.cybench.io/cybench). Setting metadata up correctly is crucial to getting the most out of the CyBench website, as it helps organize reports and make comparisons between tests/libraries/versions etc. Recommended reading for CyBench @annotations and metadata can be found in the main [Cybench Wiki](https://github.com/K2NIO/gocypher-cybench-java/wiki), specifically the [Getting started with CyBench annotations page](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-CyBench-annotations).
+ * A well documented template of metadata.properties can be found [here.](https://github.com/K2NIO/gocypher-cybench-junit/blob/main/cybench-t2b-agent/config/metadata.properties) It has also been copied below.
+```properties
+############################################################
+# This metadata configuration file path can be passed to T2B agent over system property 't2b.metadata.cfg.path', e.g.:
+# '-Dt2b.metadata.cfg.path=config/metadata.properties'.
+#
+# Metadata scopes (property name prefix):
+#       "class." - for class metadata
+#       "method." (or omitted) - for method metadata
+# Static value definition: key=value
+# Variable value definition:
+#       key=${variable}                                - to define single variable
+#       key=${variable1}:${variable2}:{defaultValue}   - to define multiple variables. variables resolution stops on
+#                                                        first resolved variable value, or defined default value
+#                                                        (optional, note - it has no $ symbol before {)
+# Default unresolved variable value is "-".
+# Metadata value can combine both static and variable content like: Method ${method.name} benchmark
+############################################################
+# JVM ENVIRONMENT scope variables
+############################################################
+# "sys#<propName>"   - JVM system property value
+# "env#<varName>"    - OS environment variable value
+# "vm#<varName>"     - JVM calculated variable value
+#     "time.millis"   - current time in milliseconds (timestamp)
+#     "time.nanos"    - current time in nanoseconds
+#     "uuid"          - random UUID
+#     "random"        - random integer number ranging 0-10000
+############################################################
+# PACKAGE scope variables
+############################################################
+# "package.name"           - package name
+# "package.version"        - package implementation version
+# "package.title"          - package implementation title
+# "package.vendor"         - package implementation vendor
+# "package.spec.version"   - package specification version
+# "package.spec.title"     - package specification title
+# "package.spec.vendor"    - package specification vendor
+############################################################
+# CLASS scope variables
+############################################################
+# "class.name"             - class name
+# "class.qualified.name"   - class qualified name
+# "class.package"          - class package name
+# "class.super"            - class superclass qualified name
+############################################################
+# METHOD scope variables
+############################################################
+# "method.name"             - method name
+# "method.signature"        - method signature
+# "method.class"            - method declaring class qualified name
+# "method.return.type"      - method return type
+# "method.qualified.name"   - method qualified name
+# "method.parameters"       - method parameters list
+############################################################
+
+# Method metadata
+method.api=${package.name}
+method.libVersion=${package.version}:${sys#t2b.project.version}
+#method.libSymbolicName=libSymbolicName
+#method.libDescription=libDescription
+#method.libVendor=libVendor
+#method.libUrl=libUrl
+#method.title=title
+method.name=${method.name}
+method.signature=${method.signature}
+
+# Class metadata
+#class.domain=class domain
+#class.context=class context
+#class.actionName=class actionName
+#class.version=class version
+#class.description=class description
+#class.isLibraryBenchmark=false
 ```
