@@ -1,1 +1,1 @@
-For more information on the Test2Benchmark agent, refer to the main [CyBench Wiki](https://github.com/K2NIO/gocypher-cybench-java/wiki/Benchmarks-from-unit-tests)
+For more information on the Test2Benchmark agent, refer to the main [CyBench Wiki](https://github.com/K2NIO/gocypher-cybench-java/wiki/Run-your-project-unit-tests-as-benchmarks)
